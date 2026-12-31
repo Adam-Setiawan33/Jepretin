@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Jepretin photobooth</title>
+<meta name="claude:search" content="Photobooth online berbahasa Indonesia. Pengunjung memotret diri lewat kamera atau mengunggah foto, memilih filter, bingkai, tata letak dan stiker, lalu menyimpan strip fotonya. Tampilannya penuh warna: empat tokoh kartun 3D berpose di bilik bertirai merah muda, biru, kuning, dan merah, dengan huruf gemuk. Nama lain: photo booth, fotobut, photostrip, self studio.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Photobooth online gratis: foto lewat kamera, pilih filter dan bingkai, simpan stripnya. Bisa berdua dari tempat berbeda.">
+<meta name="theme-color" content="#2346d6">
+<meta property="og:title" content="Jepretin, bilik foto online"><meta property="og:description" content="Foto, pilih bingkai, dan simpan stripnya langsung dari browser."><meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=Dela+Gothic+One&family=Figtree:wght@600;800&family=Great+Vibes&family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Text:ital@1&family=Limelight&family=Monoton&family=Pacifico&family=Playfair+Display:ital,wght@1,700&family=Press+Start+2P&family=Shrikhand&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><a class="logo" href="#top">Jepretin</a><nav aria-label="Menu"><a href="#studio" data-mode="solo">Foto sendiri</a><a href="#studio" data-mode="jauh">Foto jarak jauh</a><a href="#bingkai">Bingkai</a></nav></header>
+<section class="hero" id="top">
+  <h1 class="sr">Jepretin, photobooth online</h1>
+  <div id="booths"></div>
+  <div class="pilih">
+    <button data-mode="solo" id="goSolo"><canvas width="360" height="270" aria-hidden="true"></canvas><span><b>Foto sendiri</b><small>Sendiri atau ramai-ramai di depan satu kamera.</small><i>Mulai foto</i></span></button>
+    <button data-mode="jauh" id="goJauh"><canvas width="360" height="270" aria-hidden="true"></canvas><span><b>Foto jarak jauh</b><small>Berdua dari tempat berbeda, jadi satu strip.</small><i>Ajak teman</i></span></button>
+  </div>
+</section>
+<main id="studio">
+  <div class="mode" role="radiogroup" aria-label="Pilih cara berfoto"><button id="mSolo" role="radio" aria-checked="true">Foto sendiri</button><button id="mJauh" role="radio" aria-checked="false">Foto jarak jauh</button></div>
+  <div class="wall" role="group" aria-label="Warna tema"><span>Warna tema</span><div id="walls"></div></div>
+    <section id="duo" hidden aria-label="Foto jarak jauh">
+      <div id="duoForm">
+        <div class="ajak"><h3>Kamu yang mengajak</h3><p>Buat ruang, lalu kirim undangannya ke temanmu.</p><button id="mk" class="pill hot">Buat ruang</button></div>
+        <div class="ikut"><h3 id="ikutJudul">Kamu yang diajak</h3><p id="ikutTeks">Masukkan 6 huruf kode dari temanmu.</p><div class="row"><label class="sr" for="code">Kode dari temanmu</label><input id="code" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="join" class="pill hot">Gabung</button></div></div>
+      </div>
+      <div id="ruang" hidden><p class="kode" id="kotakKode">Kode ruang <strong id="kode"></strong></p><div class="row"><button id="kirim" class="pill hot" hidden>Kirim undangan</button><button id="copy" class="pill">Salin tautan</button><button id="leave" class="pill">Keluar dari ruang</button></div></div>
+      <p id="duoMsg" role="status"></p>
+      <details id="cek"><summary>Susah tersambung? Cek jaringanmu</summary><button id="tes" class="pill">Tes sekarang</button><ul id="hasil" hidden aria-live="polite"></ul></details>
+    </section>
+  <section class="cam" aria-label="Kamera">
+    <p id="hint" aria-live="polite"><b></b> <span></span></p>
+    <div class="screen" id="screen"><canvas id="view" aria-label="Pratinjau kamera"></canvas>
+      <span id="tag">Contoh</span><span id="link" hidden></span><b id="count" aria-live="assertive"></b><div id="flash"></div>
+      <button id="start" class="pill hot">Nyalakan kamera</button></div>
+    <div id="slots" aria-label="Foto yang sudah diambil"></div>
+    <div class="ctl">
+      <button id="timer" class="dua"><small>Hitung mundur</small><span>3 detik</span></button>
+      <div class="jepret"><button id="shoot" aria-labelledby="shootTxt"><span></span></button><b id="shootTxt">Mulai foto</b></div>
+      <button id="flip" class="dua"><small>Ganti kamera</small><span>Depan</span></button>
+    </div>
+    <div class="ctl low"><button id="power" class="pill">Matikan kamera</button><label class="pill" id="galeri" for="file">Pakai foto dari galeri</label><input id="file" type="file" accept="image/*" multiple><button id="reset" class="pill">Hapus semua foto</button></div>
+  </section>
+<section class="tray" aria-label="Hias foto">
+  <h3>Hias fotomu</h3>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-filter" aria-controls="p-filter" aria-selected="true">Filter</button>
+    <button role="tab" id="t-tpl" aria-controls="p-tpl" aria-selected="false">Bingkai</button>
+    <button role="tab" id="t-lay" aria-controls="p-lay" aria-selected="false">Jumlah foto</button>
+    <button role="tab" id="t-stk" aria-controls="p-stk" aria-selected="false">Stiker</button>
+    <button role="tab" id="t-txt" aria-controls="p-txt" aria-selected="false">Tulisan</button>
+  </div>
+  <div role="tabpanel" id="p-filter" aria-labelledby="t-filter">
+    <div class="row sl"><label for="amt">Kekuatan filter</label><input type="range" id="amt" min="0" max="100" value="100"><label for="smooth">Haluskan kulit</label><input type="range" id="smooth" min="0" max="100" value="25"></div>
+    <div id="fcats" class="rak" role="group" aria-label="Jenis filter"></div><div id="filters" class="grid"></div></div>
+  <div role="tabpanel" id="p-tpl" aria-labelledby="t-tpl" hidden><div id="cats" class="rak" role="group" aria-label="Jenis bingkai"></div><div id="tpls" class="grid tall"></div></div>
+  <div role="tabpanel" id="p-lay" aria-labelledby="t-lay" hidden><p>Pilih ini sebelum memotret.</p><div id="lays" class="grid tall"></div></div>
+  <div role="tabpanel" id="p-stk" aria-labelledby="t-stk" hidden>
+    <p>Ketuk stiker untuk menempel, lalu geser langsung di hasil foto.</p>
+    <div class="row sl"><label for="ssize">Ukuran</label><input type="range" id="ssize" min="30" max="260" value="90"><label for="srot">Putar</label><input type="range" id="srot" min="-180" max="180" value="0"><button id="sdel" class="pill">Hapus stiker</button></div>
+    <div id="stks" class="grid"></div></div>
+  <div role="tabpanel" id="p-txt" aria-labelledby="t-txt" hidden>
+    <div class="row"><label for="cap">Tulisan di bawah foto</label><input id="cap" maxlength="26" placeholder="Ikut template"><label class="chk"><input type="checkbox" id="date" checked> Tampilkan tanggal</label></div></div>
+</section>
+  <section class="out" aria-label="Hasil cetak">
+    <h3 id="outcap">Contoh hasil</h3>
+    <div class="slit"></div>
+    <div class="paper"><canvas id="strip" aria-label="Hasil strip foto"></canvas></div>
+    <div class="row save"><button id="save" class="pill hot">Simpan foto</button><button id="sheet" class="pill">Simpan untuk dicetak (4R)</button><button id="share" class="pill" hidden>Bagikan</button></div>
+    <p id="outnote"></p>
+  </section>
+</main>
+<section class="show" id="bingkai">
+  <div class="head"><h2>Pilih bingkainya</h2><p>Ketuk satu untuk langsung memakainya di studio.</p></div>
+  <div id="line"></div>
+  <p class="semua"><button id="semua" class="pill hot">Lihat semua bingkai</button></p>
+</section>
+<section class="far" id="berdua">
+  <div><h2>Kamu di sini,</h2><p>Buat ruang, kirim undangannya, lalu berfoto pada hitungan yang sama.</p><button class="pill hot" data-mode="jauh">Mulai foto jarak jauh</button></div>
+  <canvas id="pair" width="600" height="1800" role="img" aria-label="Strip foto yang tiap gambarnya berasal dari dua tempat berbeda"></canvas>
+  <div><h2>dia di sana.</h2><p>Fotonya tetap berdampingan dalam satu strip, walau beda kota.</p></div>
+</section>
+<footer><p>Foto diolah di perangkatmu dan tidak diunggah ke server.</p><strong aria-hidden="true">Jepretin</strong></footer>
+<div id="toast" role="status"></div>
+<script src="demo.js"></script><script src="filters.js"></script><script src="templates.js"></script><script src="bingkai.js"></script><script src="config.js"></script><script src="duo.js"></script><script src="app.js"></script>
+</body></html>
