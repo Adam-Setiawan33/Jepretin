@@ -1,6 +1,6 @@
 # Jepretin, photobooth online
 
-Web statis tanpa proses build, siap dipasang di Netlify, GitHub Pages, Vercel, Cloudflare Pages, atau cPanel.
+web photobooth free 24 jam
 
 | Berkas | Isi |
 |---|---|
